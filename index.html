@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaga Ruang Siber</title>
+<meta name="claude:search" content="Game simulasi keputusan tentang HAM digital. Pemain menangani laporan kasus siber dan menjaga skor Privasi, Ekspresi, serta Keamanan. Cocok untuk pelajaran Kewarganegaraan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+h1,h2,.top,button.go{font-family:'Baloo 2',system-ui,sans-serif}
+.logo{display:block;width:120px;height:120px;margin-top:8px}
+:root{color-scheme:light;--bg:#f3efff;--card:#fff;--ink:#24104f;--mut:#665a86;--p:#7c3aed;--a:#ff5d73;--b:#00b8a9;--c:#ffb000;--ok:#04775f;--no:#c21f43;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#190b33;--card:#2b1752;--ink:#f7f2ff;--mut:#c5b6e8;--ok:#4be3bd;--no:#ff8da0}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#190b33;--card:#2b1752;--ink:#f7f2ff;--mut:#c5b6e8;--ok:#4be3bd;--no:#ff8da0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif}
+main{max-width:540px;margin:auto;padding:18px}
+h1{font-size:3rem;line-height:1;font-weight:900;margin:24px 0 12px;color:var(--p)}
+:root[data-theme="dark"] h1{color:var(--c)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) h1{color:var(--c)}}
+h2{font-size:1.3rem;margin:4px 0 10px}
+.m{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.85rem;font-weight:700}
+.bar{height:12px;background:var(--card);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);transition:width .5s}
+.m>div:nth-child(2) i{background:var(--b)}.m>div:nth-child(3) i{background:var(--c)}
+.top{display:flex;justify-content:space-between;margin:14px 0 6px;font-weight:800}
+.time{height:6px;background:var(--p);border-radius:6px;transform-origin:left;animation:t 30s linear forwards}
+@keyframes t{to{transform:scaleX(0)}}
+.file{background:var(--card);border-radius:22px;padding:18px;margin:16px 0;animation:in .3s}
+@keyframes in{from{transform:scale(.96);opacity:0}}
+.ikon{font-size:3.2rem;line-height:1.2}
+.mut{color:var(--mut);font-size:.9rem}
+button{display:block;width:100%;font:inherit;font-weight:600;text-align:left;margin:12px 0;padding:14px 16px;border-radius:16px;border:0;border-left:10px solid var(--a);background:var(--card);color:var(--ink);cursor:pointer}
+button:nth-of-type(2){border-color:var(--b)}button:nth-of-type(3){border-color:var(--c)}
+button:active{transform:scale(.98)}
+button.go{background:var(--p);color:#fff;border:0;font-weight:800;text-align:center}
+button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.d{font-weight:800;margin-right:12px;display:inline-block}
+@media(prefers-reduced-motion:reduce){.file{animation:none}}
+.row{display:flex;justify-content:space-between;gap:10px;background:var(--card);padding:10px 14px;border-radius:12px;margin:6px 0}
+.row span:nth-child(2){flex:1;overflow-wrap:anywhere}.me{outline:3px solid var(--c)}
+input{width:100%;font:inherit;padding:14px;border-radius:16px;border:2px solid var(--p);background:var(--card);color:var(--ink)}
+.time{animation-duration:15s}
+:root,:root[data-theme="light"]{--bg:#f4f6f8;--card:#fff;--ink:#22303f;--mut:#586676;--p:#335c81;--a:#6f8fae;--b:#6f9c8f;--c:#b39b6b;--ok:#2c6b55;--no:#984646}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161c23;--card:#212a34;--ink:#e3e8ee;--mut:#a7b3c0;--p:#41698f;--ok:#8cc4ad;--no:#dba0a0}}
+:root[data-theme="dark"]{--bg:#161c23;--card:#212a34;--ink:#e3e8ee;--mut:#a7b3c0;--p:#41698f;--ok:#8cc4ad;--no:#dba0a0}
+html:root h1{color:var(--ink)}
+.logo path:first-of-type{fill:#335c81}.logo path:nth-of-type(2){stroke:#e3e8ee}.logo circle{fill:#b39b6b}
+</style></head><body><main id="app"></main>
+<script>
+const C=[
+['Privasi data','Data pelanggan bocor','Toko online tempatmu berbelanja diretas. Ribuan nomor HP dan alamat tersebar.',[
+['Wajibkan toko memberi tahu korban dan lembaga berwenang secara tertulis paling lambat 3×24 jam',[15,0,10],'UU PDP Pasal 46 mewajibkan pemberitahuan tertulis dalam 3×24 jam.'],
+['Perbaiki sistem diam-diam agar pelanggan tidak panik',[-25,0,-10],'Korban jadi tidak bisa mengamankan akunnya, dan kewajiban pemberitahuan dilanggar.'],
+['Minta semua media dilarang memberitakan',[-10,-20,-5],'Kebocorannya tetap terjadi, sementara publik kehilangan informasi.']]],
+['Privasi data','Pesan hadiah mencurigakan','Temanmu mendapat tautan “klaim hadiah” yang meminta kata sandi dan kode OTP.',[
+['Jangan klik, laporkan, dan peringatkan kontak lain',[10,0,15],'Ini ciri phishing. Kata sandi dan OTP tidak boleh dibagikan.'],
+['Coba isi dulu dengan data asli untuk memastikan',[-25,0,-15],'Sekali dikirim, kredensial bisa langsung dipakai pelaku.'],
+['Teruskan ke grup supaya yang lain ikut mengecek',[-10,0,-20],'Meneruskan tautan memperluas jumlah calon korban.']]],
+['Privasi data','Doxxing komentator','Alamat rumah seorang warganet disebar karena komentarnya tidak disukai.',[
+['Minta unggahan diturunkan, simpan bukti, dan lindungi korban',[15,5,10],'Doxxing mengancam privasi dan keselamatan, juga membuat orang takut bersuara.'],
+['Biarkan, itu risiko berkomentar di internet',[-20,-15,-10],'Beda pendapat tidak membenarkan penyebaran data pribadi.'],
+['Sebar juga alamat pelakunya sebagai balasan',[-20,-5,-20],'Balasan seperti ini menambah korban dan bisa melanggar hukum.']]],
+['Ekspresi','Kritik ke dinas','Warga mengunggah kritik soal jalan rusak. Sebuah dinas ingin melaporkannya atas pencemaran nama baik.',[
+['Tolak aduan pencemaran dan minta dinas menjawab kritiknya',[0,20,5],'Putusan MK 105/PUU-XXII/2024: lembaga pemerintah tidak bisa menjadi korban pencemaran nama baik menurut Pasal 27A UU ITE.'],
+['Proses pidana agar warga lain jera',[0,-30,-5],'Ini memicu self-censorship dan bertentangan dengan putusan MK.'],
+['Hapus unggahannya tanpa penjelasan',[0,-20,0],'Kritik hilang, masalah jalan tetap ada.']]],
+['Ekspresi','Hoaks yang viral','Kabar palsu soal penculikan anak menyebar cepat dan warga mulai resah.',[
+['Beri label, terbitkan klarifikasi, batasi penyebaran, dan sediakan banding',[0,10,15],'Hoaks ditangani secara terukur dan pengunggah masih bisa membela diri.'],
+['Matikan internet di seluruh kota',[0,-30,-15],'Pembatasan sebesar ini tidak proporsional dan memutus akses informasi penting.'],
+['Biarkan, nanti juga reda sendiri',[0,0,-25],'Keresahan bisa berubah menjadi tindakan main hakim sendiri.']]],
+['Ekspresi','Ulasan pelanggan','Pemilik warung tersinggung oleh ulasan jujur: “antrean lama, pesanan salah.”',[
+['Sarankan klarifikasi dan mediasi',[0,15,5],'Pengalaman jujur sebaiknya dijawab dengan penjelasan dan perbaikan, bukan pidana.'],
+['Langsung dorong pelaporan pidana',[0,-20,0],'Pidana untuk keluhan biasa membuat konsumen takut bicara.'],
+['Sebar foto KTP pelanggan agar malu',[-30,-10,-10],'Ini doxxing dan pelanggaran data pribadi.']]],
+['Perlindungan korban','Konten intim disebar','Seorang mahasiswi melapor: mantannya mengancam dan menyebarkan foto intimnya.',[
+['Amankan bukti, minta penghapusan cepat, dan hubungkan korban ke pendamping serta polisi',[15,0,15],'Kekerasan seksual berbasis elektronik diatur dalam UU TPKS (UU 12/2022).'],
+['Tanyakan kenapa dulu mau difoto',[-15,-10,-15],'Menyalahkan korban membuatnya enggan mencari pertolongan.'],
+['Sarankan hapus semua chat dan lupakan',[-10,0,-20],'Bukti hilang dan pelaku bisa mengulangi.']]],
+['Perlindungan korban','Akun penguntit','Akun tak dikenal terus memantau dan mengirim lokasi seorang siswa.',[
+['Dokumentasikan, matikan berbagi lokasi, blokir, dan libatkan orang dewasa tepercaya serta polisi',[15,0,15],'Cyber stalking bisa mengancam keselamatan nyata, jadi jangan dihadapi sendiri.'],
+['Ajak penguntit bertemu untuk bicara',[-10,0,-30],'Bertemu penguntit sangat berbahaya.'],
+['Abaikan saja',[-15,-5,-15],'Ancaman bisa meningkat tanpa tercatat.']]],
+['Kasus gabungan','Akun aktivis diblokir','Platform memblokir akun aktivis setelah dilaporkan massal.',[
+['Tinjau ulang oleh manusia, jelaskan alasannya, dan buka banding',[0,20,5],'Platform swasta juga perlu transparan dan menyediakan mekanisme banding.'],
+['Pertahankan blokir karena laporannya banyak',[0,-25,0],'Jumlah laporan tidak membuktikan adanya pelanggaran.'],
+['Hapus semua aturan moderasi',[-5,5,-25],'Pengguna jadi tidak terlindungi dari pelecehan dan penipuan.']]],
+['Kasus gabungan','Kamera pengawas pintar','Pemkot ingin memasang pengenal wajah di semua ruang publik demi keamanan.',[
+['Uji dasar hukum dan dampaknya, batasi penggunaan, dan awasi secara independen',[10,10,5],'Keamanan boleh dikejar asalkan perlu, proporsional, dan diawasi.'],
+['Pasang semuanya, orang baik tak perlu takut',[-30,-20,15],'Surveillance massal mengancam privasi dan membuat warga takut berekspresi.'],
+['Tolak semua bentuk pengawasan keamanan',[5,0,-20],'Negara juga wajib melindungi warga. Yang dibutuhkan adalah batasan jelas.']]],
+['Regulasi','UU PDP','UU Perlindungan Data Pribadi adalah…',[['UU No. 27 Tahun 2022',0,'UU 27/2022 mengatur PDP. UU 1/2024 adalah perubahan UU ITE, UU 12/2022 adalah UU TPKS.'],['UU No. 1 Tahun 2024',0,'UU 27/2022 mengatur PDP. UU 1/2024 adalah perubahan UU ITE, UU 12/2022 adalah UU TPKS.'],['UU No. 12 Tahun 2022',0,'UU 27/2022 mengatur PDP. UU 1/2024 adalah perubahan UU ITE, UU 12/2022 adalah UU TPKS.']]],
+['Privasi data','Kenali serangannya','Pencurian kata sandi lewat halaman masuk palsu disebut…',[['Phishing',0,'Phishing menipu korban agar menyerahkan kredensialnya sendiri.'],['Doxxing',0,'Phishing menipu korban agar menyerahkan kredensialnya sendiri.'],['Cyber stalking',0,'Phishing menipu korban agar menyerahkan kredensialnya sendiri.']]],
+['Privasi data','Sebelum data diolah','Apa dasar yang dicontohkan di materi sebelum data pribadi diproses?',[['Persetujuan eksplisit pemilik data',0,'Materi menekankan izin eksplisit. UU PDP juga mengenal dasar pemrosesan lain.'],['Jumlah pengikut pemilik data',0,'Materi menekankan izin eksplisit. UU PDP juga mengenal dasar pemrosesan lain.'],['Izin dari teman pemilik data',0,'Materi menekankan izin eksplisit. UU PDP juga mengenal dasar pemrosesan lain.']]],
+['Privasi data','Jejak digital','Meminta platform menghapus data pribadimu berkaitan dengan…',[['Hak menghapus data',0,'Pemilik data dapat meminta penghapusan sesuai ketentuan UU PDP.'],['Hak menyebarkan data',0,'Pemilik data dapat meminta penghapusan sesuai ketentuan UU PDP.'],['Hak memblokir internet',0,'Pemilik data dapat meminta penghapusan sesuai ketentuan UU PDP.']]],
+['Standar HAM','ICCPR','ICCPR adalah…',[['Kovenan internasional hak sipil dan politik',0,'ICCPR adalah standar PBB, termasuk soal kebebasan berekspresi.'],['Undang-undang pajak digital',0,'ICCPR adalah standar PBB, termasuk soal kebebasan berekspresi.'],['Aplikasi antivirus milik PBB',0,'ICCPR adalah standar PBB, termasuk soal kebebasan berekspresi.']]],
+['Ekspresi','Takut bersuara','Menahan pendapat karena takut dipidana disebut…',[['Self-censorship',0,'Ancaman pemidanaan bisa membuat warga menyensor dirinya sendiri.'],['Over-sharing',0,'Ancaman pemidanaan bisa membuat warga menyensor dirinya sendiri.'],['Phishing',0,'Ancaman pemidanaan bisa membuat warga menyensor dirinya sendiri.']]],
+['Ekspresi','Siapa pengadu?','Pencemaran nama baik dalam UU ITE termasuk…',[['Delik aduan oleh individu yang dirugikan',0,'Putusan MK 105/PUU-XXII/2024 menegaskan hal ini.'],['Delik yang bisa diadukan siapa saja',0,'Putusan MK 105/PUU-XXII/2024 menegaskan hal ini.'],['Aduan khusus lembaga pemerintah',0,'Putusan MK 105/PUU-XXII/2024 menegaskan hal ini.']]],
+['Platform','Rekomendasi konten','Platform menjelaskan cara sistemnya memilih konten. Ini contoh…',[['Transparansi algoritma',0,'Pengguna berhak memahami mekanisme moderasi dan rekomendasi.'],['Surveillance massal',0,'Pengguna berhak memahami mekanisme moderasi dan rekomendasi.'],['Disinformasi',0,'Pengguna berhak memahami mekanisme moderasi dan rekomendasi.']]],
+['Akses','Sinyal untuk desa','Koneksi adil untuk semua lapisan masyarakat termasuk pilar…',[['Aksesibilitas internet',0,'Ini salah satu dari tiga pilar kebebasan digital.'],['Hak cipta',0,'Ini salah satu dari tiga pilar kebebasan digital.'],['Kerahasiaan dagang',0,'Ini salah satu dari tiga pilar kebebasan digital.']]],
+['Negara','Setelah kejadian','Membantu memulihkan korban pelanggaran siber adalah tanggung jawab…',[['Negara, lewat remediasi',0,'Materi menyebut pemulihan korban sebagai kewajiban negara.'],['Korban sendirian',0,'Materi menyebut pemulihan korban sebagai kewajiban negara.'],['Pelaku lain',0,'Materi menyebut pemulihan korban sebagai kewajiban negara.']]]
+];
+const app=document.getElementById('app');let urut,i,benar,skor,combo,batas,mulai,bantu;
+const acak=a=>{for(let x=a.length-1;x>0;x--){const r=Math.random()*(x+1)|0;[a[x],a[r]]=[a[r],a[x]]}return a};
+function show(h){app.innerHTML=h;scrollTo(0,0)}
+function el(tag,t,cls){const e=document.createElement(tag);e.textContent=t;e.className=cls||'';app.appendChild(e);return e}
+function btn(t,f,c){const b=el('button',t,c);b.onclick=f;return b}
+function home(){clearTimeout(batas);show(`<svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Logo perisai bersinyal"><path d="M60 6 108 24v34c0 28-20 46-48 56C32 104 12 86 12 58V24Z" fill="#7c3aed"/><path d="M30 52q30-28 60 0M42 66q18-17 36 0" fill="none" stroke="#ffb000" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="82" r="9" fill="#ff5d73"/></svg><h1>Jaga Ruang Siber</h1><p>Kuis adu cepat: ${C.length} soal, 15 detik per soal. Makin cepat dan beruntun, makin tinggi skormu.</p>`);
+btn('Mulai kuis',()=>{urut=acak(C.map((_,k)=>k));i=benar=skor=combo=0;bantu=1;soal()},'go')}
+function soal(){const c=C[urut[i]];show(`<div class="top"><span>⭐ ${skor}</span><span>🔥 ${combo}</span><span>${i+1}/${C.length}</span></div><div class="time"></div><div class="file"><div class="mut">${c[0]}</div><h2>${c[1]}</h2>${c[2]}</div>`);
+const bs=acak([0,1,2]).map(n=>({n,b:btn(c[3][n][0],()=>jawab(n))}));
+if(bantu)btn('✂️ Buang satu jawaban salah (sekali saja)',e=>{bantu=0;bs.find(x=>x.n).b.remove();e.target.remove()},'go');
+mulai=Date.now();batas=setTimeout(()=>jawab(-1),15000)}
+function jawab(n){clearTimeout(batas);const c=C[urut[i]],sisa=15000-(Date.now()-mulai);if(sisa<=0)n=-1;
+let poin=0;if(n===0){benar++;combo++;poin=100+Math.ceil(sisa/1000)*10+(combo-1)*25;skor+=poin}else combo=0;
+show(`<div class="file" role="status"><div class="ikon">${n===0?'🎉':n<0?'⏰':'💥'}</div><h2>${n===0?'Benar, +'+poin:n<0?'Waktu habis':'Belum tepat'}</h2>${n===0?'':`<p><b>Jawaban: ${c[3][0][0]}</b></p>`}<p>${c[3][n<0?0:n][2]}</p></div>`);
+i++;btn(i<C.length?'Soal berikutnya':'Lihat hasil',i<C.length?soal:selesai,'go')}
+function selesai(){const g=benar>=18?'👑 Master Siber':benar>=14?'🥇 Penjaga Demokrasi':benar>=9?'🥈 Petugas Siaga':'🥉 Pemula Siber';
+show(`<h2>${g}</h2><div class="file">⭐ Skor ${skor}<br>Benar ${benar} dari ${C.length} soal<p class="mut">Game ini penyederhanaan untuk belajar, bukan nasihat hukum.</p></div>`);btn('Main lagi',home,'go')}
+home();
+</script></body></html>
